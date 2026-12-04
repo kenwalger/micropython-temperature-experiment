@@ -172,7 +172,6 @@ This project accompanies the article series **Revisiting MicroPython in the Real
 - [Post 1 repository snapshot](https://github.com/kenwalger/micropython-temperature-experiment/tree/post-01)
 - [Post 2 repository snapshot](https://github.com/kenwalger/micropython-temperature-experiment/tree/post-02)
 
-<!-- Add published article URLs when available. -->
 
 ## License
 
