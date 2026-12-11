@@ -1,0 +1,5 @@
+# Experiment 3D — Actual observation appends
+
+Prerequisite: verified 3C.3 image with SHA-256 222e2eb4ae6c2237e681b705d4dee6e52d898b2d7f6778ec081d0b963d38d7bc. Single writer only. Three fresh acquisitions, no scheduled interval, no initialization or erase. Stop on rejection or any uncertain append; preserve output and inspect read-only before further writes. Device checks complete image before and after each append. Independent read-only export and host verification required. No power interruption test in this stage.
+
+Host tests: `py -m unittest discover -s tests -p "test_journal_*.py" -v` (50), then `py -m unittest discover -s tests -p "test_acquisition.py" -v` (11). Stop for review. Bundle builder requires explicit APPEND-THREE-OBSERVATIONS authorization. Hardware execution not yet tested. Expected 3 committed, 485 empty, next sequence 4, next slot 3. Acquisition timestamps need not be distinct or independently accurate. CRC is not authentication. Exact image comparison is a final-state check, not a proof of no transient writes.

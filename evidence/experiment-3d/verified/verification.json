@@ -1,0 +1,46 @@
+{
+  "journal_id": "8c2ec099120c4d7c881d83b56ad0b7e3",
+  "sha256": "d8898ad916ef16f83f74943ef342aaea5a7f8074bfa149d731be3026eed0325e",
+  "protected_identical": true,
+  "descriptor_identical": true,
+  "committed": 3,
+  "empty": 485,
+  "next_sequence": 4,
+  "next_slot": 3,
+  "records": [
+    {
+      "observation": {
+        "read_at_utc": "2026-12-11T17:13:03Z",
+        "timestamp_basis": "rtc_after_conversion",
+        "rtc_osf": false,
+        "sensor_rom": "287eeed100000063",
+        "temperature_c": 16.0625
+      },
+      "slot": 0,
+      "sequence": 1
+    },
+    {
+      "observation": {
+        "read_at_utc": "2026-12-11T17:13:15Z",
+        "timestamp_basis": "rtc_after_conversion",
+        "rtc_osf": false,
+        "sensor_rom": "287eeed100000063",
+        "temperature_c": 16.0625
+      },
+      "slot": 1,
+      "sequence": 2
+    },
+    {
+      "observation": {
+        "read_at_utc": "2026-12-11T17:13:27Z",
+        "timestamp_basis": "rtc_after_conversion",
+        "rtc_osf": false,
+        "sensor_rom": "287eeed100000063",
+        "temperature_c": 16.0625
+      },
+      "slot": 2,
+      "sequence": 3
+    }
+  ],
+  "pass": true
+}
