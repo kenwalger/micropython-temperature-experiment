@@ -1,5 +1,0 @@
-# 3C.2 — Authorized physical initialization
-
-Additive package; requires 3B.1a–c and 3C.1b source. Disconnect ESP32. Run `py -m unittest discover -s tests -p "test_journal_*.py" -v`. Expect 45 tests. Stop and report results. Do not execute a device initialization yet.
-
-The builder requires the original verified baseline binary and explicit authorization, creates a UUID4 journal identity and a new output directory. The device bundle checks the entire baseline before enabling writes, uses the existing Journal.initialize implementation, then checks the entire resulting image and recovery state. The existing initializer writes FF to every already-empty slot; these are real writes, even though slot bytes remain unchanged. No automatic retries or erasure. If interrupted, preserve the device and inspect read-only. The host verifier compares the capture to the exact expected image using the manifest identity. Device execution and verification commands will be provided after host checks. Bundling does not test original device package imports. Physical writes remain untested.

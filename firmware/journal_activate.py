@@ -15,19 +15,23 @@ EXPECTED_TARGET = 'observations-0002.jsonl'
 
 
 def fail(message):
+    """Stop activation with an explicit explanation of the failed invariant."""
     raise RuntimeError('ACTIVATION REFUSED: ' + message)
 
 
 def crc32(data):
+    """Calculate a CRC32 checksum for the supplied bytes."""
     return '%08x' % (binascii.crc32(data) & 0xffffffff)
 
 
 def read_bytes(path):
+    """Read a complete file as bytes without modifying it."""
     with open(path, 'rb') as f:
         return f.read()
 
 
 def exists(path):
+    """Check whether a filesystem path already exists."""
     try:
         os.stat(path)
         return True
@@ -36,6 +40,7 @@ def exists(path):
 
 
 def inspect_source(raw):
+    """Validate the preserved predecessor journal and its incomplete final line."""
     lines = raw.split(b'\n')
     # An ending newline creates an empty final split segment.
     complete = lines[:-1]

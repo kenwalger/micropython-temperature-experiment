@@ -7,6 +7,7 @@ PATH = sys.argv[1] if len(sys.argv) > 1 else 'observations-recovery-test.jsonl'
 
 
 def validate(line):
+    """Validate one JSONL envelope and return its observation payload."""
     envelope = json.loads(line)
     if envelope.get('version') != 1:
         raise ValueError('unsupported journal version')
@@ -23,6 +24,7 @@ def validate(line):
 
 
 def inspect(path):
+    """Report valid prefix length and the first invalid journal line."""
     count = 0
     last_seq = None
     try:

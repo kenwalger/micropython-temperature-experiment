@@ -1,3 +1,12 @@
+"""Inspect the DS3231 RTC I2C registers without changing its time."""
+
+# Hardware wiring for this experiment (ESP32-WROVER):
+#   Waterproof DS18B20: yellow/data -> GPIO4, red/VCC -> 3V3, black/GND -> GND.
+#   The terminal adapter provides the required OneWire pull-up resistor.
+#   DS3231 RTC: SDA -> GPIO21, SCL -> GPIO22, VCC -> 3V3, GND -> GND.
+#   DS3231 I2C address 0x68; address 0x57 may be onboard EEPROM.
+# GPIO numbers are ESP32 GPIO identifiers, NOT physical header pin positions.
+
 from machine import Pin, I2C
 import time
 

@@ -1,3 +1,14 @@
+"""Append an observation to the original v1 internal-flash journal.
+
+Historical learning exercise; does not honor the active-generation pointer."""
+
+# Hardware wiring for this experiment (ESP32-WROVER):
+#   Waterproof DS18B20: yellow/data -> GPIO4, red/VCC -> 3V3, black/GND -> GND.
+#   The terminal adapter provides the required OneWire pull-up resistor.
+#   DS3231 RTC: SDA -> GPIO21, SCL -> GPIO22, VCC -> 3V3, GND -> GND.
+#   DS3231 I2C address 0x68; address 0x57 may be onboard EEPROM.
+# GPIO numbers are ESP32 GPIO identifiers, NOT physical header pin positions.
+
 
 from machine import Pin, I2C
 import onewire
@@ -8,6 +19,7 @@ import os
 import binascii
 
 JOURNAL = "observations.jsonl"
+# DS3231 RTC address on the I2C bus (GPIO21 SDA, GPIO22 SCL).
 RTC_ADDR = 0x68
 
 i2c = I2C(0, sda=Pin(21), scl=Pin(22), freq=100000)
@@ -15,10 +27,12 @@ sensor = ds18x20.DS18X20(onewire.OneWire(Pin(4)))
 
 
 def unbcd(value):
+    """Decode a binary-coded decimal (BCD) register value into an integer."""
     return ((value >> 4) * 10) + (value & 0x0F)
 
 
 def rtc_timestamp():
+    """Format the DS3231 RTC register values as a UTC-style timestamp string."""
     raw = i2c.readfrom_mem(RTC_ADDR, 0x00, 7)
 
     year = 2000 + unbcd(raw[6])
@@ -38,6 +52,7 @@ def rtc_timestamp():
 
 
 def encode_record(record):
+    """Serialize a record once and checksum its exact JSON text bytes."""
     payload_json = json.dumps(record)
     checksum = binascii.crc32(payload_json.encode()) & 0xFFFFFFFF
 
@@ -51,6 +66,7 @@ def encode_record(record):
 
 
 def validate_line(line):
+    """Validate a journal envelope and return its decoded payload."""
     envelope = json.loads(line)
 
     if envelope.get("version") != 1:
@@ -69,6 +85,7 @@ def validate_line(line):
 
 
 def read_journal():
+    """Read and validate persisted records from the internal filesystem."""
     records = []
 
     try:
@@ -96,6 +113,7 @@ def read_journal():
 
 
 def append_record(record):
+    """Append a JSONL record and verify it by reading the journal back."""
     line = encode_record(record)
 
     with open(JOURNAL, "a") as f:

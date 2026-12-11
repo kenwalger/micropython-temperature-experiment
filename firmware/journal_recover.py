@@ -13,6 +13,7 @@ MANIFEST = 'recovery-0002.json'
 
 
 def exists(path):
+    """Check whether a filesystem path already exists."""
     try:
         os.stat(path)
         return True
@@ -23,6 +24,7 @@ def exists(path):
 
 
 def validated_record(line):
+    """Validate one newline-terminated CRC32-protected JSONL record."""
     if not line.endswith(b'\n'):
         raise ValueError('missing terminating newline')
     envelope = json.loads(line)
@@ -41,6 +43,7 @@ def validated_record(line):
 
 
 def inspect_source():
+    """Validate the preserved predecessor journal and its incomplete final line."""
     with open(SOURCE, 'rb') as f:
         lines = f.readlines()
     if len(lines) < 2:

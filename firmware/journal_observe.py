@@ -1,3 +1,10 @@
+# Hardware wiring for this experiment (ESP32-WROVER):
+#   Waterproof DS18B20: yellow/data -> GPIO4, red/VCC -> 3V3, black/GND -> GND.
+#   The terminal adapter provides the required OneWire pull-up resistor.
+#   DS3231 RTC: SDA -> GPIO21, SCL -> GPIO22, VCC -> 3V3, GND -> GND.
+#   DS3231 I2C address 0x68; address 0x57 may be onboard EEPROM.
+# GPIO numbers are ESP32 GPIO identifiers, NOT physical header pin positions.
+
 """Append one RTC-timestamped DS18B20 observation to the activated journal.
 
 Run on ESP32 with: mpremote connect COM5 run firmware/journal_observe.py
@@ -16,7 +23,9 @@ POINTER = 'active-generation.json'
 EXPECTED_SOURCE = 'observations-recovery-test.jsonl'
 EXPECTED_MANIFEST = 'recovery-0002.json'
 EXPECTED_ACTIVE = 'observations-0002.jsonl'
+# DS18B20 OneWire data line (yellow wire) on ESP32 GPIO4.
 SENSOR_PIN = 4
+# DS3231 RTC address on the I2C bus (GPIO21 SDA, GPIO22 SCL).
 RTC_ADDRESS = 0x68
 
 
@@ -26,11 +35,13 @@ def crc32_hex(data):
 
 
 def read_bytes(path):
+    """Read a complete file as bytes without modifying it."""
     with open(path, 'rb') as f:
         return f.read()
 
 
 def require(condition, message):
+    """Raise an error when a required journal invariant is not satisfied."""
     if not condition:
         raise ValueError(message)
 
@@ -88,6 +99,7 @@ def inspect_active(raw, start_seq):
 
 
 def bcd(value):
+    """Encode an integer into binary-coded decimal (BCD) for RTC registers."""
     return (value & 0x0f) + 10 * ((value >> 4) & 0x0f)
 
 
@@ -134,6 +146,7 @@ def observation(seq):
 
 
 def main():
+    """Validate recovery state and append one observation to the active generation."""
     pointer_raw = read_bytes(POINTER)
     pointer = json.loads(pointer_raw.decode('utf-8'))
     require(pointer.get('format_version') == 1 and

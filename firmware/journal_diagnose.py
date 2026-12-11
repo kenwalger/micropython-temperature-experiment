@@ -1,3 +1,7 @@
+"""Investigate the original journal CRC32 serialization mismatch.
+
+This script intentionally inspects the historical v0 envelope format."""
+
 
 import json
 import binascii
