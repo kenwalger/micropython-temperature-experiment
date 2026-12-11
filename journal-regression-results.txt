@@ -1,0 +1,14 @@
+.............................................
+----------------------------------------------------------------------
+Ran 45 tests in 0.080s
+
+OK
+PASS: before pending EMPTY next sequence 2
+PASS: after pending PENDING next sequence 2
+PASS: partial first chunk PENDING next sequence 2
+PASS: after first chunk PENDING next sequence 2
+PASS: partial second chunk PENDING next sequence 2
+PASS: after complete body PENDING next sequence 2
+PASS: before commit PENDING next sequence 2
+PASS: commit persisted without ack COMMITTED_VALID next sequence 3
+PASS: final read fails COMMITTED_VALID next sequence 3

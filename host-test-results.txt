@@ -1,0 +1,20 @@
+test_boundaries (test_journal_codec.CodecTests.test_boundaries) ... ok
+test_diagnostics (test_journal_codec.CodecTests.test_diagnostics) ... ok
+test_invalid (test_journal_codec.CodecTests.test_invalid) ... ok
+test_reference (test_journal_codec.CodecTests.test_reference) ... ok
+test_corruption (test_journal_descriptor.DescriptorTests.test_corruption) ... ok
+test_id (test_journal_descriptor.DescriptorTests.test_id) ... ok
+test_known_answer (test_journal_descriptor.DescriptorTests.test_known_answer) ... ok
+test_pending (test_journal_descriptor.DescriptorTests.test_pending) ... ok
+test_addresses (test_journal_layout.LayoutTests.test_addresses) ... ok
+test_write_bounds (test_journal_layout.LayoutTests.test_write_bounds) ... ok
+test_corruption (test_journal_records.RecordTests.test_corruption) ... ok
+test_known_answer (test_journal_records.RecordTests.test_known_answer) ... ok
+test_schema_even_with_valid_crc (test_journal_records.RecordTests.test_schema_even_with_valid_crc) ... ok
+test_sequence_and_diagnostic (test_journal_records.RecordTests.test_sequence_and_diagnostic) ... ok
+test_states (test_journal_records.RecordTests.test_states) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.002s
+
+OK

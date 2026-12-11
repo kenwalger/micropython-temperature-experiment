@@ -1,0 +1,89 @@
+{
+  "verified_at_host_utc": "2026-12-07T19:37:46.776579+00:00",
+  "byte_identical": true,
+  "capture_paths": [
+    "evidence\\experiment-3a\\fram-export-01.txt",
+    "evidence\\experiment-3a\\fram-export-02.txt"
+  ],
+  "regions": {
+    "full": {
+      "bytes": 32768,
+      "read1_sha256": "f52b318539cc5fcfe19d6f6fcc395f445fdbd4413921810430a6cb12bad4fe31",
+      "read2_sha256": "f52b318539cc5fcfe19d6f6fcc395f445fdbd4413921810430a6cb12bad4fe31"
+    },
+    "reserved": {
+      "bytes": 1280,
+      "read1_sha256": "3158ae316e06b63d1b81b2144b0a3fff50db7c18de97eb8e7fb0229bed990589",
+      "read2_sha256": "3158ae316e06b63d1b81b2144b0a3fff50db7c18de97eb8e7fb0229bed990589"
+    },
+    "scratch": {
+      "bytes": 256,
+      "read1_sha256": "1c84ff279233e424a83a6dcf53670282ac23191704d2635d069087706c38d271",
+      "read2_sha256": "1c84ff279233e424a83a6dcf53670282ac23191704d2635d069087706c38d271"
+    },
+    "observation": {
+      "bytes": 512,
+      "read1_sha256": "26788348092a84c533775bc3c857aeb4335c402d98ffd755d166b918cc77952d",
+      "read2_sha256": "26788348092a84c533775bc3c857aeb4335c402d98ffd755d166b918cc77952d"
+    },
+    "fixture": {
+      "bytes": 512,
+      "read1_sha256": "323973424c76ebf11baa4a6b4a76d399864a10bbdefd3f448cac4e6522001baa",
+      "read2_sha256": "323973424c76ebf11baa4a6b4a76d399864a10bbdefd3f448cac4e6522001baa"
+    },
+    "future_journal": {
+      "bytes": 31488,
+      "read1_sha256": "3acda299b451c03b6da97ee67f5491333c446dfd3fdf6d2e2474091b237ec084",
+      "read2_sha256": "3acda299b451c03b6da97ee67f5491333c446dfd3fdf6d2e2474091b237ec084"
+    }
+  },
+  "records": [
+    {
+      "original": {
+        "address": "0x100",
+        "length": 159,
+        "stored_crc32": "5cc90e2a",
+        "calculated_crc32": "5cc90e2a",
+        "status": "checksum_and_json_valid",
+        "observation": {
+          "temperature_c": 18.875,
+          "sensor_rom": "287eeed100000063",
+          "read_at_utc": "2026-12-04T20:39:53Z",
+          "timestamp_basis": "rtc_after_conversion",
+          "rtc_osf": false
+        }
+      },
+      "fixture": {
+        "address": "0x300",
+        "length": 159,
+        "stored_crc32": "5cc90e2a",
+        "calculated_crc32": "6bf9fca2",
+        "status": "checksum_mismatch"
+      }
+    },
+    {
+      "original": {
+        "address": "0x100",
+        "length": 159,
+        "stored_crc32": "5cc90e2a",
+        "calculated_crc32": "5cc90e2a",
+        "status": "checksum_and_json_valid",
+        "observation": {
+          "temperature_c": 18.875,
+          "sensor_rom": "287eeed100000063",
+          "read_at_utc": "2026-12-04T20:39:53Z",
+          "timestamp_basis": "rtc_after_conversion",
+          "rtc_osf": false
+        }
+      },
+      "fixture": {
+        "address": "0x300",
+        "length": 159,
+        "stored_crc32": "5cc90e2a",
+        "calculated_crc32": "6bf9fca2",
+        "status": "checksum_mismatch"
+      }
+    }
+  ],
+  "baseline_pass": true
+}

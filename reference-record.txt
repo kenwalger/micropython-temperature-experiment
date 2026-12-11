@@ -1,0 +1,19 @@
+00: 4f 42 53 33 01 01 00 00 00 01 00 12 07 ea 0c 04
+10: 14 27 35 28 7e ee d1 00 00 00 63 00 01 2e 00 00
+20: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+30: 00 00 00 00 00 00 00 00 00 00 00 a1 fd 02 01 3f
+{
+  "state": "COMMITTED_VALID",
+  "body_valid": true,
+  "record": {
+    "sequence": 1,
+    "type": 1,
+    "payload": {
+      "temperature_c": 18.875,
+      "sensor_rom": "287eeed100000063",
+      "read_at_utc": "2026-12-04T20:39:53Z",
+      "timestamp_basis": "rtc_after_conversion",
+      "rtc_osf": false
+    }
+  }
+}

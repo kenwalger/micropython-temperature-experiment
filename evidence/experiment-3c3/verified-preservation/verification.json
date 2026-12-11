@@ -1,0 +1,14 @@
+{
+  "pass": true,
+  "source": "fram-preservation.txt",
+  "baseline": "experiment-3c2/verified-readonly/read.bin",
+  "image_bytes": 32768,
+  "chunks": 256,
+  "byte_identical": true,
+  "protected_identical": true,
+  "descriptor_identical": true,
+  "slots_all_ff": true,
+  "empty_slots": 488,
+  "baseline_sha256": "222e2eb4ae6c2237e681b705d4dee6e52d898b2d7f6778ec081d0b963d38d7bc",
+  "sha256": "222e2eb4ae6c2237e681b705d4dee6e52d898b2d7f6778ec081d0b963d38d7bc"
+}

@@ -1,0 +1,10 @@
+SIMULATION ONLY — historical payload replay, not new observations
+Committed sequence: 1
+Committed sequence: 2
+Committed sequence: 3
+Recovered next sequence: 4
+Committed sequence: 4
+Slot counts: {'COMMITTED_VALID': 4, 'EMPTY': 484}
+Next sequence: 5
+Protected region unchanged: True
+DEMONSTRATION PASS

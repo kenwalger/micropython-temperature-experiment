@@ -1,0 +1,14 @@
+{
+  "pass": true,
+  "source": "fram-recapture.txt",
+  "journal_id": "8c2ec099120c4d7c881d83b56ad0b7e3",
+  "image_bytes": 32768,
+  "protected_identical": true,
+  "protected_sha256": "3158ae316e06b63d1b81b2144b0a3fff50db7c18de97eb8e7fb0229bed990589",
+  "descriptor_crc32": "91b344b7",
+  "slots_all_ff": true,
+  "empty_slots": 488,
+  "next_sequence": 1,
+  "next_slot": 0,
+  "sha256": "222e2eb4ae6c2237e681b705d4dee6e52d898b2d7f6778ec081d0b963d38d7bc"
+}

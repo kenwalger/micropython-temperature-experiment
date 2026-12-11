@@ -1,0 +1,16 @@
+test_85_repeated (test_acquisition.Tests.test_85_repeated) ... ok
+test_85_then_valid (test_acquisition.Tests.test_85_then_valid) ... ok
+test_absent (test_acquisition.Tests.test_absent) ... ok
+test_bcd (test_acquisition.Tests.test_bcd) ... ok
+test_calendar (test_acquisition.Tests.test_calendar) ... ok
+test_clock_io (test_acquisition.Tests.test_clock_io) ... ok
+test_invalid (test_acquisition.Tests.test_invalid) ... ok
+test_io (test_acquisition.Tests.test_io) ... ok
+test_normal (test_acquisition.Tests.test_normal) ... ok
+test_osf (test_acquisition.Tests.test_osf) ... ok
+test_rtc (test_acquisition.Tests.test_rtc) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.003s
+
+OK
