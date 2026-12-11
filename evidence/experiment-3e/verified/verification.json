@@ -1,0 +1,60 @@
+{
+  "reference_sha256": "d8898ad916ef16f83f74943ef342aaea5a7f8074bfa149d731be3026eed0325e",
+  "scans_match": true,
+  "recovery": {
+    "journal_id": "8c2ec099120c4d7c881d83b56ad0b7e3",
+    "sha256_before": "d8898ad916ef16f83f74943ef342aaea5a7f8074bfa149d731be3026eed0325e",
+    "sha256_after": "d8898ad916ef16f83f74943ef342aaea5a7f8074bfa149d731be3026eed0325e",
+    "counts": {
+      "EMPTY": 485,
+      "PENDING": 0,
+      "COMMITTED_VALID": 3,
+      "COMMITTED_INVALID": 0,
+      "UNKNOWN": 0,
+      "UNREADABLE": 0
+    },
+    "errors": [],
+    "frontier": 2,
+    "next_sequence": 4,
+    "next_slot": 3,
+    "records": [
+      {
+        "slot": 0,
+        "sequence": 1,
+        "type": 1,
+        "payload": {
+          "temperature_c": 16.0625,
+          "sensor_rom": "287eeed100000063",
+          "read_at_utc": "2026-12-11T17:13:03Z",
+          "timestamp_basis": "rtc_after_conversion",
+          "rtc_osf": false
+        }
+      },
+      {
+        "slot": 1,
+        "sequence": 2,
+        "type": 1,
+        "payload": {
+          "temperature_c": 16.0625,
+          "sensor_rom": "287eeed100000063",
+          "read_at_utc": "2026-12-11T17:13:15Z",
+          "timestamp_basis": "rtc_after_conversion",
+          "rtc_osf": false
+        }
+      },
+      {
+        "slot": 2,
+        "sequence": 3,
+        "type": 1,
+        "payload": {
+          "temperature_c": 16.0625,
+          "sensor_rom": "287eeed100000063",
+          "read_at_utc": "2026-12-11T17:13:27Z",
+          "timestamp_basis": "rtc_after_conversion",
+          "rtc_osf": false
+        }
+      }
+    ]
+  },
+  "pass": true
+}

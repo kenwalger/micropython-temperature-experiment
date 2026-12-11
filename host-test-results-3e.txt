@@ -1,0 +1,68 @@
+test_changed_baseline (test_journal_append_gate.Gate.test_changed_baseline) ... ok
+test_rejected_first (test_journal_append_gate.Gate.test_rejected_first) ... ok
+test_rejected_second (test_journal_append_gate.Gate.test_rejected_second) ... ok
+test_three (test_journal_append_gate.Gate.test_three) ... ok
+test_write_failure_no_retry (test_journal_append_gate.Gate.test_write_failure_no_retry) ... ok
+test_boundaries (test_journal_codec.CodecTests.test_boundaries) ... ok
+test_diagnostics (test_journal_codec.CodecTests.test_diagnostics) ... ok
+test_invalid (test_journal_codec.CodecTests.test_invalid) ... ok
+test_reference (test_journal_codec.CodecTests.test_reference) ... ok
+test_corruption (test_journal_descriptor.DescriptorTests.test_corruption) ... ok
+test_id (test_journal_descriptor.DescriptorTests.test_id) ... ok
+test_known_answer (test_journal_descriptor.DescriptorTests.test_known_answer) ... ok
+test_pending (test_journal_descriptor.DescriptorTests.test_pending) ... ok
+test_append_interruptions (test_journal_faults.FaultTests.test_append_interruptions) ... ok
+test_interrupted_initialization (test_journal_faults.FaultTests.test_interrupted_initialization) ... ok
+test_unreadable_and_short_reads (test_journal_faults.FaultTests.test_unreadable_and_short_reads) ... ok
+test_unsafe_slots (test_journal_faults.FaultTests.test_unsafe_slots) ... ok
+test_address_and_mode (test_journal_fram.FramTests.test_address_and_mode) ... ok
+test_edges (test_journal_fram.FramTests.test_edges) ... ok
+test_error (test_journal_fram.FramTests.test_error) ... ok
+test_invalid_reads (test_journal_fram.FramTests.test_invalid_reads) ... ok
+test_read_chunks (test_journal_fram.FramTests.test_read_chunks) ... ok
+test_read_only (test_journal_fram.FramTests.test_read_only) ... ok
+test_short (test_journal_fram.FramTests.test_short) ... ok
+test_write_bounds (test_journal_fram.FramTests.test_write_bounds) ... ok
+test_write_chunks (test_journal_fram.FramTests.test_write_chunks) ... ok
+test_changed_protected (test_journal_initialization_gate.InitializationGateTests.test_changed_protected) ... ok
+test_nonempty (test_journal_initialization_gate.InitializationGateTests.test_nonempty) ... ok
+test_repeat_refused (test_journal_initialization_gate.InitializationGateTests.test_repeat_refused) ... ok
+test_success (test_journal_initialization_gate.InitializationGateTests.test_success) ... ok
+test_addresses (test_journal_layout.LayoutTests.test_addresses) ... ok
+test_write_bounds (test_journal_layout.LayoutTests.test_write_bounds) ... ok
+test_bounds (test_journal_operations.Operations.test_bounds) ... ok
+test_duplicate (test_journal_operations.Operations.test_duplicate) ... ok
+test_full (test_journal_operations.Operations.test_full) ... ok
+test_gap (test_journal_operations.Operations.test_gap) ... ok
+test_hole (test_journal_operations.Operations.test_hole) ... ok
+test_init_and_protection (test_journal_operations.Operations.test_init_and_protection) ... ok
+test_invalid_descriptor (test_journal_operations.Operations.test_invalid_descriptor) ... ok
+test_nonmonotonic (test_journal_operations.Operations.test_nonmonotonic) ... ok
+test_pending_not_reused (test_journal_operations.Operations.test_pending_not_reused) ... ok
+test_requires_init (test_journal_operations.Operations.test_requires_init) ... ok
+test_restart (test_journal_operations.Operations.test_restart) ... ok
+test_unexpected_initial_bytes (test_journal_operations.Operations.test_unexpected_initial_bytes) ... ok
+test_unknown_and_later_valid (test_journal_operations.Operations.test_unknown_and_later_valid) ... ok
+test_changed_image (test_journal_physical_recovery.RecoveryProbeTests.test_changed_image) ... ok
+test_corrupt_record (test_journal_physical_recovery.RecoveryProbeTests.test_corrupt_record) ... ok
+test_fresh_scans (test_journal_physical_recovery.RecoveryProbeTests.test_fresh_scans) ... ok
+test_wrong_reference (test_journal_physical_recovery.RecoveryProbeTests.test_wrong_reference) ... ok
+test_corruption (test_journal_records.RecordTests.test_corruption) ... ok
+test_known_answer (test_journal_records.RecordTests.test_known_answer) ... ok
+test_schema_even_with_valid_crc (test_journal_records.RecordTests.test_schema_even_with_valid_crc) ... ok
+test_sequence_and_diagnostic (test_journal_records.RecordTests.test_sequence_and_diagnostic) ... ok
+test_states (test_journal_records.RecordTests.test_states) ... ok
+
+----------------------------------------------------------------------
+Ran 54 tests in 0.081s
+
+OK
+PASS: before pending EMPTY next sequence 2
+PASS: after pending PENDING next sequence 2
+PASS: partial first chunk PENDING next sequence 2
+PASS: after first chunk PENDING next sequence 2
+PASS: partial second chunk PENDING next sequence 2
+PASS: after complete body PENDING next sequence 2
+PASS: before commit PENDING next sequence 2
+PASS: commit persisted without ack COMMITTED_VALID next sequence 3
+PASS: final read fails COMMITTED_VALID next sequence 3
