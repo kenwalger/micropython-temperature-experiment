@@ -11,7 +11,14 @@ def acquire(sensor, clock, sleep_ms, attempts=3):
             sensor.convert_temp()
             sleep_ms(750)
             stage = 'temperature'
-            t = sensor.read_temp(EXPECTED_ROM)
+            try:
+                t = sensor.read_temp(EXPECTED_ROM)
+            except Exception as exc:
+                # MicroPython ds18x20 raises a plain Exception for CRC errors.
+                # Translate only the observed driver failure, not programming errors.
+                if type(exc) is Exception and str(exc) == 'CRC error':
+                    raise ValueError('CRC error')
+                raise
             if type(t) not in (int,float) or not -55 <= t <= 125:
                 raise ValueError('temperature range or type')
             if t == 85:

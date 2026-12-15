@@ -39,3 +39,45 @@ class Tests(unittest.TestCase):
         self.assertEqual(a.rtc_read(Bus()),('2026-12-11T12:59:00Z',False))
     def test_bcd(self):
         with self.assertRaises(ValueError): a.bcd(0x1a)
+
+    def test_generic_crc_then_valid(self):
+        r,s,w=self.run_case([Exception('CRC error'),18])
+        self.assertEqual(r['status'],'ACCEPTED')
+        self.assertEqual(r['attempts'],2)
+        self.assertEqual(r['failures'],[dict(attempt=1,stage='temperature',reason='CRC error')])
+        self.assertEqual(s.conversions,2)
+        self.assertEqual(w,[750,250,750])
+
+    def test_generic_crc_repeated(self):
+        def clock(): self.fail('clock must not be called after CRC failure')
+        r,s,w=self.run_case([Exception('CRC error') for _ in range(3)],clock)
+        self.assertEqual(r,dict(status='REJECTED',observation=None,attempts=3,
+            failures=[dict(attempt=i,stage='temperature',reason='CRC error') for i in range(1,4)]))
+        self.assertEqual(s.conversions,3)
+        self.assertEqual(w,[750,250,750,250,750])
+
+    def test_generic_crc_then_invalid_clock(self):
+        r,s,w=self.run_case([Exception('CRC error'),18,18],lambda:(STAMP,True))
+        self.assertEqual(r['status'],'REJECTED')
+        self.assertIsNone(r['observation'])
+        self.assertEqual(r['attempts'],3)
+        self.assertEqual(r['failures'],[dict(attempt=1,stage='temperature',reason='CRC error'),
+            dict(attempt=2,stage='clock',reason='RTC OSF set or unavailable'),
+            dict(attempt=3,stage='clock',reason='RTC OSF set or unavailable')])
+
+    def test_unexpected_exception_propagates(self):
+        for exc in (Exception('unexpected'), RuntimeError('CRC error')):
+            with self.subTest(exc=exc):
+                with self.assertRaises(type(exc)) as caught:
+                    self.run_case([exc])
+                self.assertIs(caught.exception,exc)
+
+    def test_rtc_observed_invalid_hour(self):
+        class Bus:
+            def readfrom_mem(self,addr,reg,n):
+                return bytes.fromhex('21084001010100') if reg==0 else b'\x8b'
+        with self.assertRaisesRegex(ValueError,'12 hour range'):
+            a.rtc_read(Bus())
+        r,s,w=self.run_case([18]*3,lambda:a.rtc_read(Bus()))
+        self.assertEqual(r,dict(status='REJECTED',observation=None,attempts=3,
+            failures=[dict(attempt=i,stage='clock',reason='12 hour range') for i in range(1,4)]))
