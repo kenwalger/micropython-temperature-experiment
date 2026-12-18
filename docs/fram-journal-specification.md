@@ -1,6 +1,6 @@
 # FRAM journal specification
 
-**Status:** v0.2 — implemented reference, reconciled 2026-12-11; verification bounded to 3A–3E  
+**Status:** v0.2 — implemented reference, verification record updated 2026-12-18; binary contract unchanged\
 **Scope:** Post 3 — Building a Journal Worth Trusting; Post 4 — interruption verification
 
 ## 1. Purpose and boundaries
@@ -42,7 +42,7 @@ Markers: FF empty candidate, 7F pending, 3F committed. EMPTY requires all 64 byt
 
 Observation payload: `>HBBBBB8sBh` (18 bytes): year, month, day, hour, minute, second, raw eight-byte sensor ROM, flags (bit 0 RTC OSF; other bits zero), signed temperature in sixteenths of a degree C. Calendar years 2000–2199, Gregorian valid date, hour 0–23, minute/second 0–59. Timestamp basis implicit `rtc_after_conversion`. Reject nonfinite/off-grid temperatures, outside -55..125 C and exactly 85 C under project policy. OSF true retained without asserting trustworthy UTC. ROM is eight bytes, not proof of sensor identity. Decode to original five-field schema. Reject unsupported types/versions, zero sequence, wrong length, nonzero padding, invalid flags or invalid schema even if CRC matches.
 
-Boot diagnostic payload (implemented codec, not benchmarked or physically appended): `>BBI` (6 bytes): diagnostic schema version 1, flags bit 0 reset cause available (other bits zero), unsigned raw reset cause. If unavailable, flags and cause must be zero; if available, preserve raw value including zero. No timestamp or durable boot counter is implied; host run ID and host UTC remain external evidence. Explicit diagnostic append only, not automatic on boot. All committed record types share the same sequence space; observation IDs can therefore skip diagnostic IDs. No diagnostic is required for recovery. Synthetic capacity tests use isolated journal identity and external labeling, never a real observation archive.
+Boot diagnostic payload (implemented codec, not benchmarked; physically appended as synthetic null-cause workload records in Post 4): `>BBI` (6 bytes): diagnostic schema version 1, flags bit 0 reset cause available (other bits zero), unsigned raw reset cause. If unavailable, flags and cause must be zero; if available, preserve raw value including zero. No timestamp or durable boot counter is implied; host run ID and host UTC remain external evidence. Explicit diagnostic append only, not automatic on boot. All committed record types share the same sequence space; observation IDs can therefore skip diagnostic IDs. No diagnostic is required for recovery. Synthetic capacity tests use isolated journal identity and external labeling, never a real observation archive.
 
 ## 4. Descriptor and initialization
 
@@ -90,3 +90,7 @@ Invalid descriptor, duplicate committed sequence, nonmonotonic committed order, 
 ## 8. Verification boundary (2026-12-11)
 
 Normal physical initialization, acquisition, three appends and repeatable read-only recovery are verified. Host fault models do not establish electrical interruption behavior. See [test plan](experimental-test-plan.md) and [verification addendum](post03-verification-addendum.md). Acquisition rejects OSF true even though the codec can represent it. Invalid descriptor raises an error before slot scanning. The physical adapter defaults to read-only; explicit authorization is enforced by experiment builders, not by the generic journal class.
+
+## 9. Post 4 verification boundary (2026-12-18)
+
+No on-media format or journal protocol changed. Physical recovery after supervised workload interruption matched the expected five-record image; a later guarded single append produced six valid committed records. Exact device-reported full-image hashes matched host reconstruction from the 3D reference. Two type-2 records with unavailable reset cause were externally labeled as synthetic workload records, not boot records or measurements. The attempted sequence 6 slot was empty after interruption and later used for the new observation; no pending slot was physically observed. This does not prove a cut inside a transaction or universal durability. Acquisition rejects invalid clock readings and translates the observed generic sensor CRC exception at the read boundary into bounded retry handling. Archive, reclamation and unattended boot policies remain out of scope. See [verification report](post04-verification-report.md).

@@ -4,7 +4,7 @@ A practical MicroPython experiment using an ESP32 to observe temperature, associ
 
 The motivation is a home wine-storage area. The larger goal is to collect observations over roughly 30–90 days, including deliberate interruptions, and report what the evidence actually supports. This repository is a learning project and an experimental record, **not** a validated monitoring appliance or a guarantee of data durability.
 
-## Current status — Post 3 experimental work complete
+## Current status — Post 4 experimental work complete
 
 The project accompanies **Revisiting MicroPython in the Real World**, a series about the engineering decisions behind trustworthy observations on constrained hardware. The journal is an experimental implementation, not a continuously deployed monitoring service.
 
@@ -12,8 +12,9 @@ The project accompanies **Revisiting MicroPython in the Real World**, a series a
 | --- | --- | --- |
 | [Post 1](https://github.com/kenwalger/micropython-temperature-experiment/tree/post-01) | Temperature acquisition, clock status, observation semantics | Complete |
 | [Post 2](https://github.com/kenwalger/micropython-temperature-experiment/tree/post-02) | Internal flash, FRAM retention and controlled corruption | Complete |
-| Post 3 — Building a Journal Worth Trusting | Encoding, staged commits, acquisition validation and recovery | Experiments complete; publication preparation |
-| Post 4 — What Survives When the Power Goes Out? | Physical interrupted writes and recovery | Planned |
+| [Post 3 — Building a Journal Worth Trusting](https://github.com/kenwalger/micropython-temperature-experiment/tree/post-03) | Encoding, staged commits, acquisition validation and recovery | Complete |
+| Post 4 — What Survives When the Power Goes Out? | Supervised physical power interruption, recovery and guarded continuation | Experiments complete; publication staged |
+| Post 5 — When Remembering Isn't Enough | microSD archival custody, identity and reconciliation | Planned |
 
 ## Safety and reproduction
 
@@ -132,11 +133,11 @@ See [benchmark capture](evidence/experiment-3b/encoding-benchmark.txt) and [anal
 
 CRC32 covers the journal identity and bytes 0–58. The marker is excluded. The descriptor establishes the persistent journal identity. The marker values are `0xFF` (empty candidate), `0x7F` (pending), and `0x3F` (committed candidate). A marker alone does not establish validity.
 
-Recovery scans every slot, classifying it as `EMPTY`, `PENDING`, `COMMITTED_VALID`, `COMMITTED_INVALID`, `UNKNOWN`, or `UNREADABLE`. It validates records and sequence continuity, derives the next sequence and slot, and does not repair or erase evidence. Pending slots remain occupied; unsafe recovery states block appends. A full journal stops rather than overwriting records. Simulated fault tests exercise these policies, but do not establish physical interrupted-write behavior.
+Recovery scans every slot, classifying it as `EMPTY`, `PENDING`, `COMMITTED_VALID`, `COMMITTED_INVALID`, `UNKNOWN`, or `UNREADABLE`. It validates records and sequence continuity, derives the next sequence and slot, and does not repair or erase evidence. Pending slots remain occupied; unsafe recovery states block appends. A full journal stops rather than overwriting records. Simulated fault tests exercise these policies, but do not establish physical interrupted-write behavior. Post 4 tested a physical interruption during an append workload; the specific electrical transaction boundary remains unestablished.
 
 ### Acquisition policy
 
-Each acquisition makes up to three attempts, with a fresh conversion and validation of the expected sensor, temperature representation, calendar and RTC oscillator-stop status. The application rejects ambiguous 85 °C readings and retries; 85 °C can also be a legitimate temperature outside this application's intended use. Rejected acquisitions produce no observation record. The physical absent-sensor experiment demonstrated rejection and subsequent acceptance after reconnection in separate executions. Driver-level CRC behavior and bus-stall recovery have not been independently established.
+Each acquisition makes up to three attempts, with a fresh conversion and validation of the expected sensor, temperature representation, calendar and RTC oscillator-stop status. The application rejects ambiguous 85 °C readings and retries; 85 °C can also be a legitimate temperature outside this application's intended use. Rejected acquisitions produce no observation record. The physical absent-sensor experiment demonstrated rejection and subsequent acceptance after reconnection in separate executions. Post 4 observed a generic driver CRC exception and corrected bounded retry handling for that exact failure; the correction was tested on the host. Bus-stall recovery remains unverified.
 
 ## Verified experimental results
 
@@ -161,7 +162,30 @@ The host verifier shares the recovery implementation; it is not an independent r
 
 Two serial captures during the initialization and append experiments contained malformed chunks. Both were retained; read-only recaptures supplied the verified images. A malformed evidence capture was not treated as justification to repeat a physical write.
 
-## Explore Post 3 without hardware
+## Post 4 — Physical interruption and supervised recovery
+
+On December 15, 2026, the operator removed USB power during a bounded append workload with the RTC backup battery absent. Two diagnostic records were committed; the third attempt was announced but its target slot remained empty. The original observation records, journal descriptor and protected regions matched the reconstructed expected image at measured boundaries.
+
+| Boundary | Valid committed | Empty | Next sequence / slot |
+| --- | ---: | ---: | --- |
+| Baseline | 3 | 485 | 4 / 3 |
+| After interruption | 5 | 483 | 6 / 5 |
+| After troubleshooting | 5 | 483 | 6 / 5 |
+| After guarded continuation | 6 | 482 | 7 / 6 |
+
+The before/after RTC calendar was invalid and OSF already set before the cut, so the actual time loss attributable to that interruption could not be determined. A loose sensor wire was found after CRC errors and implausible readings. Correcting the connection restored valid scratchpads; invalid-calendar acquisition was rejected. The RTC was explicitly restored with current host UTC, then one fresh observation (15.625 °C at 16:28:01 UTC, December 15) was appended safely.
+
+The final image fingerprint matched the host reconstruction:
+
+```text
+a5f018f1af6e115009c19b34b4720a97eaacded8394ca4472d221102fa7a6bee
+```
+
+There are now four actual observations and two synthetic diagnostic records. Their shared committed sequence is not a measurement-opportunity count. A missing observation is not fabricated, and an uninterrupted sequence does not prove uninterrupted environmental coverage. No intra-transaction cut, battery-backed continuity, autonomous recovery or automatic gap accounting was established.
+
+See the [verification report](docs/post04-verification-report.md), [lab journal](docs/post04-lab-journal.md), [run manifest and raw evidence](evidence/experiment-3f/README.md), and [reconciled report](evidence/experiment-3f/verified/verification.json).
+
+## Explore Posts 3 and 4 without hardware
 
 See the [reconciled ADR index](docs/ADRs/README.md), [journal specification](docs/fram-journal-specification.md) and [test plan](docs/experimental-test-plan.md) for decision and verification boundaries. The operator reported 71 passing host tests after repository migration.
 
@@ -169,6 +193,12 @@ From the repository root, with host Python available, run the host tests:
 
 ```powershell
 py -m unittest discover -s tests -v
+```
+
+Post 4 ended with 87 passing host tests (operator-reported and reproduced against the archived snapshot). Five additional host-only evidence-verification tests bring the closeout suite to 92 passing tests in the review workspace. To reconcile the saved Post 4 evidence without device access, run:
+
+```powershell
+py tools/verify_post04.py
 ```
 
 The journal regression suite had 54 passing tests at 3E; the acquisition suite had 11 passing tests at 3C.3. These counts refer to their respective recorded runs, not a newly executed combined suite. Encoding tests are separate.
@@ -290,7 +320,7 @@ The first script validates and copies the source record into the reserved fixtur
 
 ## What the experiment does not establish
 
-- FRAM completed-write retention does not establish interrupted-write atomicity, physical interrupted-write recovery, long-term retention, or unattended reliability.
+- FRAM completed-write retention and the single interrupted workload recovery do not establish interrupted-write atomicity, coverage of specific electrical write boundaries, long-term retention, or unattended reliability.
 - The historical Post 2 FRAM reader validates payload CRC and JSON syntax, not a full observation schema or every possible corruption. The Post 3 journal adds structural and observation validation, but does not detect every possible corruption.
 - An ice-bath reading is a plausibility check, **not sensor calibration**.
 - The RTC's oscillator-stop flag is evidence of a possible interruption, **not proof of absolute clock accuracy**.
@@ -301,7 +331,7 @@ The first script validates and copies the source record into the reserved fixtur
 
 The longer-duration run and microSD comparisons will be documented only as they are performed.
 
-Physical interruption at commit boundaries, RTC backup continuity, archival custody transfer, bus recovery and unattended operation remain future work.
+Instrumented or explicitly controlled interruptions at specific commit boundaries, RTC backup continuity, physical capacity/resource characterization, archival custody transfer, bus recovery and unattended operation remain future work.
 
 ## Writing and references
 
@@ -310,7 +340,9 @@ This repository is the experimental companion to **Revisiting MicroPython in the
 - [Post 1 repository snapshot](https://github.com/kenwalger/micropython-temperature-experiment/tree/post-01)
 - [Post 2 repository snapshot](https://github.com/kenwalger/micropython-temperature-experiment/tree/post-02)
 
-Post 3 publication links will be added after review and release.
+- [Post 3 repository snapshot](https://github.com/kenwalger/micropython-temperature-experiment/tree/post-03)
+
+Post 4 publication links and the release tag can be added after final review. Post 5 will explore custody transfer to microSD without assuming that a successful write or readback alone authorizes FRAM reclamation.
 
 ## License
 

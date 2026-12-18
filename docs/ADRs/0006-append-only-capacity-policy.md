@@ -60,3 +60,7 @@ Choose a full-buffer policy and explain data loss, availability and use-case con
 - [Architectural decision log](../architectural-decision-log.md)
 - [FRAM journal specification](../fram-journal-specification.md)
 - [Experimental test plan](../experimental-test-plan.md)
+
+## Post 4 evidence amendment — 2026-12-18
+
+Workload and guarded continuation left 482 empty slots. No overwrites or reclamation were authorized. Physical full-capacity run deferred; Post 5 must define archival acceptance before reuse. See the [verification report](../post04-verification-report.md). Prior results describe their historical dates; no new owner acceptance is asserted.

@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-07  
 **Decision status:** Adopted in reference implementation; formal owner acceptance pending  
-**Verification status:** Applied through 3E; interruption and resource gates deferred  
+**Verification status:** Applied through Post 4 supervised interruption; specific electrical boundaries and resource gates deferred\
 **Scope:** Post 3  
 **Related ADRs:** 0004, 0005, 0008  
 **Related experiments:** 3A–3J
@@ -58,3 +58,7 @@ State what each experiment can and cannot establish; reward documented discrepan
 - [Architectural decision log](../architectural-decision-log.md)
 - [FRAM journal specification](../fram-journal-specification.md)
 - [Experimental test plan](../experimental-test-plan.md)
+
+## Post 4 evidence amendment — 2026-12-18
+
+Original 87 host tests reproduced; five offline capture-verifier tests now bring closeout total to 92. Preserved all raw failures. Full-image hashes matched expected reference reconstructions, but no new raw post-cut byte images or electrical instrumentation. Single manual cut, no physical pending slot. See the [verification report](../post04-verification-report.md). Prior results describe their historical dates; no new owner acceptance is asserted.

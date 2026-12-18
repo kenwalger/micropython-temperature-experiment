@@ -1,6 +1,6 @@
 # Post 04 — What Survives When the Power Goes Out?
 
-Revision 2 | 2026-12-14 | Proposed; no new physical results.
+Revision 2 | 2026-12-14 | Historical approved-scope proposal; closeout appended 2026-12-18. The outcome section below supersedes earlier planned statuses.
 
 ## Scope and decision
 
@@ -32,3 +32,16 @@ Capture RTC raw calendar/status and host UTC brackets before and after outage, w
 ## Execution and publication
 
 Review host tests, bundle hash and baseline before authorizing a bounded write. Disconnect all external power during cut; record actual observed timing, not inferred electrical instant. Restore power and inspect read-only before any write or clock correction. Preserve failed/inconclusive runs; no blind reruns. Use [3F procedure](experiments/EXPERIMENT-3F.md), [hardware findings](experiments/RTC-HARDWARE-INSPECTION.md) and [manifest](templates/experiment-run-manifest.md). Later execution commands require review. Reconcile ADRs, lab journal, README and article after evidence. Tag post-04 only after final review. No arbitrary power-loss guarantee or unattended reliability claim. microSD and MQTT remain out of scope.
+
+## Execution disposition — 2026-12-18
+
+| Gate | Outcome |
+| --- | --- |
+| 3F | PASS: baseline matched; bounded 12-append workload prepared and host-tested. |
+| 3G.1 | PASS for committed-prefix persistence after manual interruption during active workload; electrical transaction boundary NOT DETERMINABLE. Full-image hashes matched expected reconstruction, not a new raw post-cut byte export. |
+| 3G.2 | DEFERRED: no compatible battery configuration established; no backup comparison. |
+| 3H | PASS for one supervised continuation after correcting loose sensor wiring and restoring RTC. The invalid RTC was present before the cut; attributable time loss cannot be determined. |
+| 3I | Host full-journal refusal exists; physical capacity run deferred. |
+| 3J | Deferred; no additional rigorous resource measurements. |
+
+See the [verification report](post04-verification-report.md), [lab journal](post04-lab-journal.md) and [run manifest](../evidence/experiment-3f/README.md). The supervised experiment supports publication without falsely claiming completion of the original boundary matrix. Post 5 archival work remains separate; do not reinitialize the verified journal.

@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-07  
 **Decision status:** Adopted in reference implementation; formal owner acceptance pending  
-**Verification status:** Host fault fixtures and normal physical scans verified  
+**Verification status:** Host fault fixtures and supervised physical recovery verified\
 **Scope:** Post 3  
 **Related ADRs:** 0004, 0006, 0007  
 **Related experiments:** 3E, 3F, 3H, 3J
@@ -60,3 +60,7 @@ Explain why unreadable is not empty and demonstrate recovery beyond a damaged sl
 - [Architectural decision log](../architectural-decision-log.md)
 - [FRAM journal specification](../fram-journal-specification.md)
 - [Experimental test plan](../experimental-test-plan.md)
+
+## Post 4 evidence amendment — 2026-12-18
+
+Read-only recovery after interruption returned five valid records and 483 empty slots; pre-continuation scan matched. Final scan returned six valid committed and 482 empty. All before/after fingerprints matched reconstructed expected images. No physical damaged or pending slot observed. See the [verification report](../post04-verification-report.md). Prior results describe their historical dates; no new owner acceptance is asserted.

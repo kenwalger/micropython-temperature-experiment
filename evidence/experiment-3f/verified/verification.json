@@ -1,0 +1,301 @@
+{
+  "pass": true,
+  "scope": "Saved capture reconciliation; host reconstruction, not a new FRAM read",
+  "journal_id": "8c2ec099120c4d7c881d83b56ad0b7e3",
+  "baseline_sha256": "d8898ad916ef16f83f74943ef342aaea5a7f8074bfa149d731be3026eed0325e",
+  "reconstructed_post_interruption_sha256": "18b7f7fe818c1aebfe573c657925fc151e2708a8f450501cde9509bf31e6cde8",
+  "reconstructed_final_sha256": "a5f018f1af6e115009c19b34b4720a97eaacded8394ca4472d221102fa7a6bee",
+  "matched_device_reports": {
+    "baseline-recovery.txt": {
+      "journal_id": "8c2ec099120c4d7c881d83b56ad0b7e3",
+      "sha256_before": "d8898ad916ef16f83f74943ef342aaea5a7f8074bfa149d731be3026eed0325e",
+      "sha256_after": "d8898ad916ef16f83f74943ef342aaea5a7f8074bfa149d731be3026eed0325e",
+      "counts": {
+        "EMPTY": 485,
+        "PENDING": 0,
+        "COMMITTED_VALID": 3,
+        "COMMITTED_INVALID": 0,
+        "UNKNOWN": 0,
+        "UNREADABLE": 0
+      },
+      "errors": [],
+      "frontier": 2,
+      "next_sequence": 4,
+      "next_slot": 3,
+      "records": [
+        {
+          "slot": 0,
+          "sequence": 1,
+          "type": 1,
+          "payload": {
+            "temperature_c": 16.0625,
+            "sensor_rom": "287eeed100000063",
+            "read_at_utc": "2026-12-11T17:13:03Z",
+            "timestamp_basis": "rtc_after_conversion",
+            "rtc_osf": false
+          }
+        },
+        {
+          "slot": 1,
+          "sequence": 2,
+          "type": 1,
+          "payload": {
+            "temperature_c": 16.0625,
+            "sensor_rom": "287eeed100000063",
+            "read_at_utc": "2026-12-11T17:13:15Z",
+            "timestamp_basis": "rtc_after_conversion",
+            "rtc_osf": false
+          }
+        },
+        {
+          "slot": 2,
+          "sequence": 3,
+          "type": 1,
+          "payload": {
+            "temperature_c": 16.0625,
+            "sensor_rom": "287eeed100000063",
+            "read_at_utc": "2026-12-11T17:13:27Z",
+            "timestamp_basis": "rtc_after_conversion",
+            "rtc_osf": false
+          }
+        }
+      ]
+    },
+    "post-interruption-recovery-01.txt": {
+      "journal_id": "8c2ec099120c4d7c881d83b56ad0b7e3",
+      "sha256_before": "18b7f7fe818c1aebfe573c657925fc151e2708a8f450501cde9509bf31e6cde8",
+      "sha256_after": "18b7f7fe818c1aebfe573c657925fc151e2708a8f450501cde9509bf31e6cde8",
+      "counts": {
+        "EMPTY": 483,
+        "PENDING": 0,
+        "COMMITTED_VALID": 5,
+        "COMMITTED_INVALID": 0,
+        "UNKNOWN": 0,
+        "UNREADABLE": 0
+      },
+      "errors": [],
+      "frontier": 4,
+      "next_sequence": 6,
+      "next_slot": 5,
+      "records": [
+        {
+          "slot": 0,
+          "sequence": 1,
+          "type": 1,
+          "payload": {
+            "temperature_c": 16.0625,
+            "sensor_rom": "287eeed100000063",
+            "read_at_utc": "2026-12-11T17:13:03Z",
+            "timestamp_basis": "rtc_after_conversion",
+            "rtc_osf": false
+          }
+        },
+        {
+          "slot": 1,
+          "sequence": 2,
+          "type": 1,
+          "payload": {
+            "temperature_c": 16.0625,
+            "sensor_rom": "287eeed100000063",
+            "read_at_utc": "2026-12-11T17:13:15Z",
+            "timestamp_basis": "rtc_after_conversion",
+            "rtc_osf": false
+          }
+        },
+        {
+          "slot": 2,
+          "sequence": 3,
+          "type": 1,
+          "payload": {
+            "temperature_c": 16.0625,
+            "sensor_rom": "287eeed100000063",
+            "read_at_utc": "2026-12-11T17:13:27Z",
+            "timestamp_basis": "rtc_after_conversion",
+            "rtc_osf": false
+          }
+        },
+        {
+          "slot": 3,
+          "sequence": 4,
+          "type": 2,
+          "payload": null
+        },
+        {
+          "slot": 4,
+          "sequence": 5,
+          "type": 2,
+          "payload": null
+        }
+      ]
+    },
+    "pre-continuation-recovery.txt": {
+      "journal_id": "8c2ec099120c4d7c881d83b56ad0b7e3",
+      "sha256_before": "18b7f7fe818c1aebfe573c657925fc151e2708a8f450501cde9509bf31e6cde8",
+      "sha256_after": "18b7f7fe818c1aebfe573c657925fc151e2708a8f450501cde9509bf31e6cde8",
+      "counts": {
+        "EMPTY": 483,
+        "PENDING": 0,
+        "COMMITTED_VALID": 5,
+        "COMMITTED_INVALID": 0,
+        "UNKNOWN": 0,
+        "UNREADABLE": 0
+      },
+      "errors": [],
+      "frontier": 4,
+      "next_sequence": 6,
+      "next_slot": 5,
+      "records": [
+        {
+          "slot": 0,
+          "sequence": 1,
+          "type": 1,
+          "payload": {
+            "temperature_c": 16.0625,
+            "sensor_rom": "287eeed100000063",
+            "read_at_utc": "2026-12-11T17:13:03Z",
+            "timestamp_basis": "rtc_after_conversion",
+            "rtc_osf": false
+          }
+        },
+        {
+          "slot": 1,
+          "sequence": 2,
+          "type": 1,
+          "payload": {
+            "temperature_c": 16.0625,
+            "sensor_rom": "287eeed100000063",
+            "read_at_utc": "2026-12-11T17:13:15Z",
+            "timestamp_basis": "rtc_after_conversion",
+            "rtc_osf": false
+          }
+        },
+        {
+          "slot": 2,
+          "sequence": 3,
+          "type": 1,
+          "payload": {
+            "temperature_c": 16.0625,
+            "sensor_rom": "287eeed100000063",
+            "read_at_utc": "2026-12-11T17:13:27Z",
+            "timestamp_basis": "rtc_after_conversion",
+            "rtc_osf": false
+          }
+        },
+        {
+          "slot": 3,
+          "sequence": 4,
+          "type": 2,
+          "payload": null
+        },
+        {
+          "slot": 4,
+          "sequence": 5,
+          "type": 2,
+          "payload": null
+        }
+      ]
+    },
+    "final-recovery.txt": {
+      "journal_id": "8c2ec099120c4d7c881d83b56ad0b7e3",
+      "sha256_before": "a5f018f1af6e115009c19b34b4720a97eaacded8394ca4472d221102fa7a6bee",
+      "sha256_after": "a5f018f1af6e115009c19b34b4720a97eaacded8394ca4472d221102fa7a6bee",
+      "counts": {
+        "EMPTY": 482,
+        "PENDING": 0,
+        "COMMITTED_VALID": 6,
+        "COMMITTED_INVALID": 0,
+        "UNKNOWN": 0,
+        "UNREADABLE": 0
+      },
+      "errors": [],
+      "frontier": 5,
+      "next_sequence": 7,
+      "next_slot": 6,
+      "records": [
+        {
+          "slot": 0,
+          "sequence": 1,
+          "type": 1,
+          "payload": {
+            "temperature_c": 16.0625,
+            "sensor_rom": "287eeed100000063",
+            "read_at_utc": "2026-12-11T17:13:03Z",
+            "timestamp_basis": "rtc_after_conversion",
+            "rtc_osf": false
+          }
+        },
+        {
+          "slot": 1,
+          "sequence": 2,
+          "type": 1,
+          "payload": {
+            "temperature_c": 16.0625,
+            "sensor_rom": "287eeed100000063",
+            "read_at_utc": "2026-12-11T17:13:15Z",
+            "timestamp_basis": "rtc_after_conversion",
+            "rtc_osf": false
+          }
+        },
+        {
+          "slot": 2,
+          "sequence": 3,
+          "type": 1,
+          "payload": {
+            "temperature_c": 16.0625,
+            "sensor_rom": "287eeed100000063",
+            "read_at_utc": "2026-12-11T17:13:27Z",
+            "timestamp_basis": "rtc_after_conversion",
+            "rtc_osf": false
+          }
+        },
+        {
+          "slot": 3,
+          "sequence": 4,
+          "type": 2,
+          "payload": null
+        },
+        {
+          "slot": 4,
+          "sequence": 5,
+          "type": 2,
+          "payload": null
+        },
+        {
+          "slot": 5,
+          "sequence": 6,
+          "type": 1,
+          "payload": {
+            "temperature_c": 15.625,
+            "sensor_rom": "287eeed100000063",
+            "read_at_utc": "2026-12-15T16:28:01Z",
+            "timestamp_basis": "rtc_after_conversion",
+            "rtc_osf": false
+          }
+        }
+      ]
+    }
+  },
+  "protected_and_descriptor_preserved": true,
+  "post_interruption_changed_slots": [
+    3,
+    4
+  ],
+  "continuation_changed_slots": [
+    5
+  ],
+  "input_sha256": {
+    "read.bin": "d8898ad916ef16f83f74943ef342aaea5a7f8074bfa149d731be3026eed0325e",
+    "baseline-recovery.txt": "7be164d25bb100fe7c6452da9cc10003e50acfa21aab787e233a5c4bdd6e2c4b",
+    "post-interruption-recovery-01.txt": "b29b0a70cabab7a4ccca613be7bf8a9bdb24e7da0fc8f7c114ddfaae2df71daf",
+    "pre-continuation-recovery.txt": "b29b0a70cabab7a4ccca613be7bf8a9bdb24e7da0fc8f7c114ddfaae2df71daf",
+    "final-recovery.txt": "3960d22c3e2b09c53d6ef69c436b0c48e39b378f3f24bb9c9369a8ebdc34a66e",
+    "power-interruption-01.txt": "dfa2c704cb70aa89f737c48d493e9ea0a255b0da445368228cd54b7b4946596b",
+    "continuation-01.txt": "540d8aa906abd2592620b66e315cd88bac8f2ad096b60eec0d755bb2e564cb99"
+  },
+  "limitations": [
+    "Host encoder and scanner are shared with the device reference implementation.",
+    "Full-image fingerprint comparison is not an independent physical recapture.",
+    "An announced append and empty target do not establish a mid-write cut.",
+    "Sensor and RTC diagnoses are documented separately; not validated by this verifier."
+  ]
+}

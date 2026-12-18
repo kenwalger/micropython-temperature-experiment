@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-07  
 **Decision status:** Adopted in reference implementation; formal owner acceptance pending  
-**Verification status:** Physical identity and normal recovery verified  
+**Verification status:** Physical identity, supervised interruption and continuation verified\
 **Scope:** Post 3  
 **Related ADRs:** 0002, 0003, 0005  
 **Related experiments:** 3C, 3D, 3H
@@ -60,3 +60,7 @@ Distinguish measurement time, attempt identity and committed identity. Assess ju
 - [Architectural decision log](../architectural-decision-log.md)
 - [FRAM journal specification](../fram-journal-specification.md)
 - [Experimental test plan](../experimental-test-plan.md)
+
+## Post 4 evidence amendment — 2026-12-18
+
+Journal ID remained unchanged; sequences 4–5 are synthetic diagnostics with unavailable reset cause. Announced sequence 6 attempt left its slot empty; next actual observation committed at sequence 6. Committed sequence is not a persistent attempt count. See the [verification report](../post04-verification-report.md). Prior results describe their historical dates; no new owner acceptance is asserted.

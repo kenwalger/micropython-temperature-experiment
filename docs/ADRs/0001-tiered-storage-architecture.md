@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-07  
 **Decision status:** Adopted in reference implementation; formal owner acceptance pending  
-**Verification status:** Local staging implemented; archival deferred  
+**Verification status:** Local staging and supervised recovery verified; archival deferred\
 **Scope:** Post 3  
 **Related ADRs:** 0006, 0007, 0008  
 **Related experiments:** 3D, 3G, 3H, 3I
@@ -58,3 +58,7 @@ Choose a tiering strategy for intermittent connectivity and justify where custod
 - [Architectural decision log](../architectural-decision-log.md)
 - [FRAM journal specification](../fram-journal-specification.md)
 - [Experimental test plan](../experimental-test-plan.md)
+
+## Post 4 evidence amendment — 2026-12-18
+
+Battery-free workload interruption and guarded continuation preserved local history; no SD or MQTT used. Post 5 custody transfer and safe reclamation remain separate work. See the [verification report](../post04-verification-report.md). Prior results describe their historical dates; no new owner acceptance is asserted.

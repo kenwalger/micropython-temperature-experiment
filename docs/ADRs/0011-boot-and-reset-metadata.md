@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-07  
 **Decision status:** Adopted in reference implementation; formal owner acceptance pending  
-**Verification status:** Diagnostic codec tested; reset correlation deferred  
+**Verification status:** Diagnostic codec and synthetic physical diagnostic records verified; reset correlation deferred\
 **Scope:** Post 3  
 **Related ADRs:** 0005, 0007, 0009  
 **Related experiments:** 3A, 3F, 3G, 3H
@@ -60,3 +60,7 @@ Explain why diagnostic metadata is not proof of what happened during an outage. 
 - [Architectural decision log](../architectural-decision-log.md)
 - [FRAM journal specification](../fram-journal-specification.md)
 - [Experimental test plan](../experimental-test-plan.md)
+
+## Post 4 evidence amendment — 2026-12-18
+
+Sequences 4 and 5 are type 2 with null reset cause and no timestamp. Synthetic workload metadata is external. No reset-cause correlation or persistent boot counter established, and these records must not be interpreted as boot events. See the [verification report](../post04-verification-report.md). Prior results describe their historical dates; no new owner acceptance is asserted.

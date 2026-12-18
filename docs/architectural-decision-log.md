@@ -1,6 +1,6 @@
 # Post 3 architectural decision log
 
-**Status:** Reference implementation reconciled through 3E; formal owner acceptance pending. See [ADR index](ADRs/README.md) for verification scope.
+**Status:** Reference implementation reconciled through Post 4 supervised recovery; formal owner acceptance pending. See [ADR index](ADRs/README.md) for verification scope.
 
 | ID | Decision and alternatives | Rationale / costs | Revisit when |
 |---|---|---|---|
@@ -36,3 +36,7 @@ All policies require stable IDs, reconciliation, verified archival criteria and 
 Assess reasoning rather than matching the reference solution. Ask learners to state constraints, compare alternatives, justify their choice, identify pros/cons and a production use case, predict failure behavior, demonstrate results, and identify evidence limits. AI assistance is permitted; learners must explain and verify their implementation. Do not grade a justified alternative as wrong solely because it differs from ours. Correctness invariants still apply.
 
 Record decisions before experiments, then append dated amendments with evidence, changed assumptions, and implications for later stages. Keep the $50 kit as a target, not a verified bill of materials.
+
+## Post 4 decision amendment — 2026-12-18
+
+Use battery-free hardware while compatibility is unresolved; no new board or soldering required for this campaign. Preserve raw failed runs and refuse automatic repair. A successful committed-prefix recovery does not imply valid acquisition or trustworthy time. Require read-only recovery before clock correction and a separately authorized single continuation after validated fresh acquisition. Retain exact committed identity and bytes; diagnostic workload records do not represent observed temperatures or missed sampling events. Reconcile [actual evidence and deferred gates](post04-verification-report.md) before designing Post 5 archival custody. No change to prior on-media design decisions; no new owner acceptance is asserted.

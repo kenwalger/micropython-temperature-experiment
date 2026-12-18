@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-07  
 **Decision status:** Adopted in reference implementation; formal owner acceptance pending  
-**Verification status:** Host integrity checks and normal physical records verified  
+**Verification status:** Host integrity checks, physical records and full-image reconciliation verified\
 **Scope:** Post 3  
 **Related ADRs:** 0003, 0004, 0007  
 **Related experiments:** 3B, 3D, 3E, 3F
@@ -60,3 +60,7 @@ Explain checksum coverage and demonstrate a failure that parsing alone would mis
 - [Architectural decision log](../architectural-decision-log.md)
 - [FRAM journal specification](../fram-journal-specification.md)
 - [Experimental test plan](../experimental-test-plan.md)
+
+## Post 4 evidence amendment — 2026-12-18
+
+Recovered and final device-reported full-image hashes matched host reconstructions from the 3D reference. Encoder and scanner shared with device; no independent algorithm, cryptographic authentication or universal corruption detection established. See the [verification report](../post04-verification-report.md). Prior results describe their historical dates; no new owner acceptance is asserted.

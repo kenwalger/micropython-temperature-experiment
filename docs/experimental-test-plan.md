@@ -1,6 +1,6 @@
 # Post 3 experimental test plan
 
-**Status:** 3A–3E complete (Post 3); 3F–3J deferred to Post 4. Physical interruption outcomes remain hypotheses.
+**Status:** 3A–3E complete (Post 3). Post 4 executed the revised 3F/3G.1/3H procedure, not the entire original matrix. The original test design below is retained for context; the [Post 4 plan and results](post04-experimental-plan.md) take precedence for actual execution.
 
 ## Execution gates
 
@@ -38,7 +38,7 @@ For 3I use a separately authorized new journal identity and preserve previous fu
 | 3D | Three actual observations committed | [Artifact](../evidence/experiment-3d/verified/verification.json) |
 | 3E | Two matching read-only scans | [Artifact](../evidence/experiment-3e/verified/verification.json) |
 
-3F.1: verify RTC board charging circuit and compatible battery chemistry, then independently verify RTC continuity before 3G. No battery or power-cut authorization is implied. Sensor characterization and watchdog/bus recovery precede unattended deployment. Original package imports remain unverified; reviewed standalone bundles were used.
+Historical proposal 3F.1: verify RTC board charging circuit and compatible battery chemistry, then independently verify RTC continuity before 3G. This prerequisite was superseded by the approved battery-free scope; compatibility remains unresolved. No battery or power-cut authorization is implied. Sensor characterization and watchdog/bus recovery precede unattended deployment. Original package imports remain unverified; reviewed standalone bundles were used.
 
 ## Fault matrix
 
@@ -68,3 +68,16 @@ Use `gc.mem_free()` and `gc.mem_alloc()` after consistent GC conditions; disting
 ## Completion gates
 
 For Post 3, document the bounded evidence for each invariant and explicitly defer interruption, full physical capacity and resource measurements to Post 4; failures documented rather than hidden; reserved-region bytes verified; actual physical and synthetic tests distinguished; no claim of long-term reliability or SD durability. Update lab journal and README, then article and metadata. Only after final repository review and commit should the post-03 tag be created. No Git commands are included here.
+
+## Post 4 closeout — updated 2026-12-18
+
+| Gate | Evidence |
+| --- | --- |
+| 3F | [Baseline match](../evidence/experiment-3f/baseline-recovery.txt); bounded workload host-tested |
+| 3G.1 | [Interrupted workload](../evidence/experiment-3f/power-interruption-01.txt), [recovery](../evidence/experiment-3f/post-interruption-recovery-01.txt); two new diagnostic records retained, next target empty |
+| 3G.2 | Battery-backed comparison deferred |
+| 3H | [Guarded continuation](../evidence/experiment-3f/continuation-01.txt), [final recovery](../evidence/experiment-3f/final-recovery.txt); one new observation and history preserved |
+| 3I / 3J | Physical capacity and additional resource tests deferred |
+| Closeout | [Host reconciliation](../evidence/experiment-3f/verified/verification.json); physical suite ended at 87 host tests, plus five new offline evidence-verifier tests |
+
+See [verification report](post04-verification-report.md) for scope and claim boundaries. No confirmed intra-transaction cut or physical pending slot; original F1–F10 hardware coverage is not implied. Post 05 requires a separately reviewed archive contract and test plan before storage transfer or reclamation.

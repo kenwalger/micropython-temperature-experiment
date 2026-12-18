@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-07  
 **Decision status:** Adopted in reference implementation; formal owner acceptance pending  
-**Verification status:** Host fault model and normal physical commits verified  
+**Verification status:** Host fault model, physical commits and workload interruption verified; exact cut boundary unknown\
 **Scope:** Post 3  
 **Related ADRs:** 0003, 0005, 0008  
 **Related experiments:** 3D, 3F, 3G, 3H
@@ -60,3 +60,7 @@ Predict state at each interruption boundary and reconcile predictions with evide
 - [Architectural decision log](../architectural-decision-log.md)
 - [FRAM journal specification](../fram-journal-specification.md)
 - [Experimental test plan](../experimental-test-plan.md)
+
+## Post 4 evidence amendment — 2026-12-18
+
+Two acknowledged diagnostic records survived the physical cut; announced third target was all FF. No physical pending record observed, and no claim of a cut within a write transaction or of marker atomicity. See the [verification report](../post04-verification-report.md). Prior results describe their historical dates; no new owner acceptance is asserted.
